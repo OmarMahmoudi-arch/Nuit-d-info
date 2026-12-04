@@ -1,0 +1,101 @@
+/* Visual identity taken from the "IF?then · Musée des Near-Misses" logo: cream, plum, lavender, peach. */
+:root { --cream: #fbf2e6; --cream-2: #f5e6d6; --plum: #2e1a47; --purple: #6c3f8f; --lav: #c9a6e0; --peach: #f6b38a; --coral: #ee8a6a;
+  --text: #2e1a47; --muted: #6e5a80; --line: #e6d3c6; }
+* { box-sizing: border-box; }
+html { scroll-behavior: smooth; }
+body { margin: 0; color: var(--text); font: 16px/1.6 "Segoe UI", system-ui, sans-serif;
+  background: radial-gradient(ellipse at 85% -10%, #f3d9ee 0%, transparent 45%), radial-gradient(ellipse at 0% 30%, #fde3cf 0%, transparent 40%), var(--cream); }
+a { color: var(--purple); }
+:focus-visible { outline: 3px solid var(--coral); outline-offset: 3px; }
+.skip { position: absolute; left: -999px; top: 8px; background: var(--plum); color: var(--cream); padding: 8px 12px; z-index: 10; }
+.skip:focus { left: 8px; }
+
+.top { position: sticky; top: 0; z-index: 5; display: flex; align-items: center; justify-content: space-between; gap: 16px; flex-wrap: wrap;
+  padding: 10px clamp(16px, 4vw, 48px); background: rgba(251,242,230,.85); backdrop-filter: blur(10px); border-bottom: 1px solid var(--line); }
+.logo { display: flex; align-items: center; gap: 10px; font-weight: 900; font-size: 20px; color: var(--plum); text-decoration: none; }
+.logo img { width: 46px; height: 46px; border-radius: 50%; object-fit: cover; box-shadow: 0 4px 14px -4px rgba(108,63,143,.5); }
+.logo span { color: var(--peach); }
+.logo small { font-weight: 600; font-size: 13px; color: var(--muted); }
+.top nav { display: flex; gap: 22px; flex-wrap: wrap; }
+.top nav a { color: var(--muted); text-decoration: none; font-size: 14px; font-weight: 600; }
+.top nav a:hover { color: var(--purple); }
+
+main { max-width: 1180px; margin: 0 auto; padding: 0 clamp(16px, 4vw, 48px); }
+.hero { padding: 40px 0 24px; }
+.hero-head { display: grid; grid-template-columns: 1fr 220px; gap: 32px; align-items: center; margin-bottom: 28px; }
+.hero-logo { width: 220px; height: 220px; border-radius: 28px; box-shadow: 0 30px 60px -30px rgba(46,26,71,.55); }
+.kicker { color: var(--purple); text-transform: uppercase; letter-spacing: .18em; font-size: 12px; font-weight: 700; margin: 0 0 10px; }
+h1 { font-size: clamp(30px, 5vw, 58px); line-height: 1.06; margin: 0; font-weight: 900; color: var(--plum); }
+h1 em { font-style: normal; background: linear-gradient(90deg, var(--purple), #a66bb8 50%, var(--coral)); -webkit-background-clip: text; background-clip: text; color: transparent; }
+
+.player { position: relative; border-radius: 22px; overflow: hidden; background: var(--plum); border: 6px solid #fff;
+  box-shadow: 0 0 0 1px var(--line), 0 50px 100px -40px rgba(108,63,143,.6), 0 20px 40px -30px rgba(238,138,106,.6); }
+.player:fullscreen { border: 0; border-radius: 0; display: flex; flex-direction: column; justify-content: center; }
+#screen { display: block; width: 100%; height: auto; aspect-ratio: 16 / 9; cursor: pointer; }
+.bigplay { position: absolute; inset: 0; margin: auto; width: 96px; height: 96px; border-radius: 50%; border: 0;
+  background: linear-gradient(135deg, var(--peach), var(--coral)); color: var(--plum); font-size: 34px; cursor: pointer;
+  box-shadow: 0 0 0 10px rgba(246,179,138,.3); transition: transform .2s; }
+.bigplay:hover { transform: scale(1.08); }
+.bigplay[hidden] { display: none; }
+.controls { display: flex; align-items: center; gap: 10px; padding: 10px 14px; background: var(--plum); color: var(--cream); }
+.controls button { background: none; border: 1px solid transparent; color: var(--cream); font-size: 16px; min-width: 38px; height: 34px; border-radius: 8px; cursor: pointer; }
+.controls button:hover { border-color: rgba(246,179,138,.5); }
+#cc[aria-pressed="false"] { opacity: .45; text-decoration: line-through; }
+#seek { flex: 1; accent-color: var(--peach); }
+.time { font: 13px Consolas, monospace; color: var(--lav); white-space: nowrap; }
+.note { color: var(--muted); font-size: 13px; margin: 12px 0 0; }
+.export { display: flex; align-items: center; gap: 14px; flex-wrap: wrap; font-size: 14px; color: var(--muted); }
+.btn { background: var(--plum); color: var(--cream); border: 0; border-radius: 999px; padding: 11px 20px; font-weight: 700; cursor: pointer; }
+.btn:hover { background: var(--purple); }
+.btn[disabled] { opacity: .5; cursor: wait; }
+
+.band { padding: 52px 0; border-top: 1px solid var(--line); }
+.band h2 { font-size: 30px; margin: 0 0 22px; color: var(--plum); }
+.band h2::after { content: ""; display: block; width: 64px; height: 4px; margin-top: 8px; border-radius: 4px; background: linear-gradient(90deg, var(--peach), var(--lav)); }
+.cols { display: grid; grid-template-columns: repeat(3, 1fr); gap: 20px; }
+.cols p { margin: 0; color: var(--muted); background: #fff; border: 1px solid var(--line); border-radius: 18px; padding: 20px; }
+.cols strong { display: block; color: var(--plum); margin-bottom: 4px; }
+.chapters { list-style: none; padding: 0; margin: 0; display: grid; grid-template-columns: repeat(3, 1fr); gap: 12px; }
+.chapters button { width: 100%; text-align: left; background: #fff; color: var(--plum); border: 1px solid var(--line); border-radius: 16px;
+  padding: 14px 16px; font: inherit; font-weight: 600; cursor: pointer; transition: border-color .2s, transform .2s, box-shadow .2s; }
+.chapters button:hover { border-color: var(--lav); transform: translateY(-2px); box-shadow: 0 12px 24px -16px rgba(108,63,143,.6); }
+.chapters span { display: block; font: 12px Consolas, monospace; color: var(--coral); }
+.hint { color: var(--purple); font-style: italic; margin-top: 20px; }
+.transcript { list-style: none; padding: 0; margin: 0; max-width: 760px; }
+.transcript li { padding: 8px 0; border-bottom: 1px dashed var(--line); color: var(--muted); }
+.ts { background: none; border: 0; color: var(--purple); font: 700 13px Consolas, monospace; cursor: pointer; margin-right: 8px; padding: 0; }
+/* Section musée : carte aux couleurs du site, aperçu « marbre et or » du musée. */
+.sr { position: absolute; width: 1px; height: 1px; overflow: hidden; clip-path: inset(50%); white-space: nowrap; }
+.museum-card { display: grid; grid-template-columns: 1.1fr 1fr; gap: 28px; align-items: center; background: #fff; border: 1px solid var(--line); border-radius: 22px; padding: 26px; }
+.museum-text p { color: var(--muted); margin: 0 0 14px; }
+.museum-text strong { color: var(--plum); }
+.museum-text code { font: 13px Consolas, monospace; background: var(--cream-2); border: 1px solid var(--line); border-radius: 6px; padding: 1px 5px; color: #a3283c; }
+.museum-btn { display: inline-block; text-decoration: none; font-size: 17px; padding: 14px 26px; margin: 4px 0 12px; box-shadow: 0 12px 24px -12px rgba(46,26,71,.8); transition: transform .2s; }
+.museum-btn:hover { transform: translateY(-2px); }
+.museum-keys { font-size: 13px; }
+.museum-preview { position: relative; display: block; aspect-ratio: 16 / 10; border-radius: 18px; overflow: hidden;
+  background: radial-gradient(ellipse at 50% 70%, #3b2a55, #140c22 75%); box-shadow: 0 30px 60px -30px rgba(46,26,71,.6); }
+.mp-pediment { position: absolute; left: 12%; right: 12%; top: 8%; height: 18%; display: grid; place-items: end center; padding-bottom: 4%;
+  background: linear-gradient(#f3ead9, #d9c8a8); clip-path: polygon(50% 0, 100% 78%, 100% 100%, 0 100%, 0 78%); color: #7a5c2e; font: 600 clamp(10px, 1.4vw, 14px) Georgia, serif; letter-spacing: .2em; }
+.mp-cols { position: absolute; left: 14%; right: 14%; top: 27%; bottom: 14%; display: flex; justify-content: space-between; }
+.mp-cols i { width: 9%; background: linear-gradient(90deg, #cbbb9c, #f6efe2 45%, #cbbb9c); border-radius: 2px; }
+.mp-vitrine { position: absolute; left: 50%; bottom: 14%; width: 22%; aspect-ratio: 1; transform: translateX(-50%); border: 2px solid #ffffff66;
+  background: linear-gradient(#ffffff18, #ffffff08); display: grid; place-items: center; }
+.mp-core { width: 42%; aspect-ratio: 1; transform: rotate(45deg); background: linear-gradient(135deg, #f6d27a, #c9a6e0); box-shadow: 0 0 24px #f6d27a; animation: mp-glow 2.2s ease-in-out infinite; }
+.mp-alert { position: absolute; right: 4%; bottom: 4%; font: 700 12px Consolas, monospace; color: #fff; background: #a3283c; padding: 3px 8px; border-radius: 6px; }
+@keyframes mp-glow { 50% { box-shadow: 0 0 6px #f6d27a; filter: hue-rotate(40deg); } }
+
+.foot { display: flex; flex-direction: column; align-items: center; gap: 8px; text-align: center; color: var(--muted); font-size: 13px;
+  padding: 36px 16px 48px; border-top: 1px solid var(--line); background: var(--cream-2); }
+.foot img { width: 96px; height: 96px; border-radius: 20px; }
+.foot p { margin: 0; }
+
+@media (max-width: 760px) {
+  .hero-head { grid-template-columns: 1fr; }
+  .hero-logo { width: 140px; height: 140px; order: -1; }
+  .cols, .chapters, .museum-card { grid-template-columns: 1fr; }
+  .controls { gap: 4px; padding: 8px; }
+  .time { display: none; }
+  .logo small { display: none; }
+}
+@media (prefers-reduced-motion: reduce) { html { scroll-behavior: auto; } * { transition: none !important; } .mp-core { animation: none; } }

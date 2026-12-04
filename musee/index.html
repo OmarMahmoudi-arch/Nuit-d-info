@@ -1,0 +1,119 @@
+<!doctype html>
+<html lang="fr">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Musée des Réussites 2006–2046</title>
+  <meta name="description" content="Le musée des réussites de l'Humanité, de 2006 à 2046 — avec son Cyber Escape Challenge.">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,500;0,600;0,700;1,500&family=JetBrains+Mono:wght@400;700&display=swap">
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+  <a class="skip" href="#main">Aller au contenu</a>
+  <header class="site-header">
+    <a class="logo" href="#accueil" aria-label="Accueil du musée"><span>Musée des Réussites</span> <small>2006–2046</small></a>
+    <p class="era-now" aria-hidden="true">Vous êtes en <span id="era-year">2006</span></p>
+    <nav aria-label="Navigation principale">
+      <ul>
+        <li><a href="#salles" data-start-tour>Visite guidée</a></li>
+        <li><a href="#salles">Les salles</a></li>
+        <li><button class="nav-3d" id="to-3d" type="button">🏛 Musée 3D</button></li>
+      </ul>
+    </nav>
+  </header>
+
+  <main id="main">
+    <section id="accueil" class="hero" data-year="2006">
+      <div class="hero-text">
+      <svg class="pediment" viewBox="0 0 320 120" aria-hidden="true">
+        <path d="M10 52 L160 8 L310 52 Z" />
+        <path d="M30 48 L160 18 L290 48" />
+        <rect x="10" y="56" width="300" height="8" />
+        <g class="cols"><rect x="34" y="68" width="14" height="44"/><rect x="98" y="68" width="14" height="44"/><rect x="208" y="68" width="14" height="44"/><rect x="272" y="68" width="14" height="44"/></g>
+        <rect x="4" y="112" width="312" height="6" />
+        <text x="160" y="44" text-anchor="middle">MMVI · MMXLVI</text>
+      </svg>
+      <p class="eyebrow">20ème édition · souvenirs du futur</p>
+      <h1>Ce que l'Humanité a réussi <em>entre 2006 et 2046</em></h1>
+      <p class="lede">Nous revenons de 2046. Nos souvenirs s'effacent déjà : ce musée est notre façon de les sauver avant qu'il ne soit trop tard.</p>
+      <p class="actions"><button class="btn primary" data-start-tour>▶ Visite guidée avec MNÉMO</button> <a class="btn" href="#salles">Visiter librement</a></p>
+      </div>
+      <figure class="showcase" id="showcase" data-n="0">
+        <div class="halo" aria-hidden="true"></div>
+        <canvas aria-hidden="true"></canvas>
+        <div class="scene" aria-hidden="true">
+          <div class="vitrine">
+            <div class="glass g-front"></div><div class="glass g-back"></div><div class="glass g-left"></div><div class="glass g-right"></div>
+            <div class="glass g-top"></div><div class="glass g-base"></div>
+            <div class="core">
+              <i class="face up k0"></i><i class="face up k1"></i><i class="face up k2"></i><i class="face up k3"></i>
+              <i class="face dn k0"></i><i class="face dn k1"></i><i class="face dn k2"></i><i class="face dn k3"></i>
+            </div>
+          </div>
+        </div>
+        <div class="pedestal" aria-hidden="true"></div>
+        <figcaption class="core-label"><strong>Le Cœur de Mémoire</strong> <span id="core-status">fissuré : les souvenirs s'échappent</span>
+          <small>Faites tourner la vitrine en la glissant.</small></figcaption>
+      </figure>
+      <p class="alert" id="hero-alert" role="status">⚠ Alerte : l'aile <strong>2036–2046</strong> a été chiffrée par le virus <code>Oubli.exe</code>. <button class="linkish" type="button" data-go-escape>Aidez MNÉMO à la restaurer dans le musée 3D →</button></p>
+    </section>
+
+    <section id="salles" aria-labelledby="salles-title">
+      <h2 id="salles-title">Les salles</h2>
+      <div id="rooms"></div>
+    </section>
+
+    <!-- Le Cyber Escape ne s'affiche que dans l'ordinateur du musée 3D (ou en secours si la 3D ne charge pas). -->
+    <section id="cyber-escape" class="future" data-year="2046" aria-labelledby="escape-title">
+      <h2 id="escape-title">Cyber Escape Challenge — <span class="glitch" data-text="La Salle Effacée">La Salle Effacée</span></h2>
+      <div id="escape"></div>
+    </section>
+  </main>
+
+  <footer class="site-footer future">
+    <p>Nuit de l'Info 2026 · Défi « Cyber Escape Challenge » (AMAN Technologies). Inventions post-2026 : fictives, mais on y croit.</p>
+  </footer>
+
+  <!-- Musée 3D : le visiteur se promène, le registre et l'ordinateur ouvrent les sections ci-dessus en surimpression. -->
+  <div id="world" class="world" hidden>
+    <canvas id="world-canvas" tabindex="0" aria-label="Musée en 3D. Déplacez-vous avec Z Q S D, W A S D ou les flèches, E pour interagir."></canvas>
+    <div class="hud-top">
+      <p class="hud-title">Musée des Réussites <small>2006–2046</small></p>
+      <p class="hud-progress" id="hud-progress">Mémoire restaurée : 0/3</p>
+      <button class="btn" id="to-2d" type="button">Mode accessible (2D)</button>
+    </div>
+    <p class="hud-say" id="hud-say" aria-live="polite"></p>
+    <button class="btn primary hud-interact" id="hud-interact" type="button" hidden></button>
+    <div class="joystick" id="joystick" aria-hidden="true" hidden><div></div></div>
+    <div class="world-start" id="world-start">
+      <div class="world-card">
+        <p class="eyebrow">Visite nocturne · 20ème édition</p>
+        <h2>Le Musée des Réussites<br>2006–2046</h2>
+        <p>Vous êtes le gardien de nuit. Trouvez le <strong>registre</strong> des salles sur son pupitre, puis l'<strong>ordinateur</strong> du musée : Oubli.exe a verrouillé l'aile 2046.</p>
+        <ul class="controls">
+          <li><kbd>Z Q S D</kbd> / <kbd>W A S D</kbd> : se déplacer</li>
+          <li><kbd>←</kbd> <kbd>→</kbd> ou glisser : tourner la caméra</li>
+          <li><kbd>E</kbd> : interagir · <kbd>Échap</kbd> : fermer</li>
+          <li>Sur mobile : joystick et bouton « Interagir »</li>
+        </ul>
+        <p class="world-status" id="world-status" role="status">Chargement du musée…</p>
+        <div class="actions"><button class="btn primary" id="world-enter" type="button" disabled>Entrer dans le musée</button>
+          <button class="btn" id="world-2d" type="button">Version accessible (2D)</button></div>
+      </div>
+    </div>
+    <div class="exhibit-card" id="exhibit-card" role="dialog" aria-modal="true" aria-labelledby="card-title" hidden>
+      <span class="card-icon" id="card-icon" aria-hidden="true"></span>
+      <p class="ex-year" id="card-year"></p><h3 id="card-title"></h3><p id="card-text"></p>
+      <p class="card-mnemo" id="card-mnemo"></p>
+      <button class="btn primary" id="card-close" type="button">Fermer (Échap)</button>
+    </div>
+  </div>
+  <button class="btn overlay-close" id="overlay-close" type="button" hidden>✕ Retour au musée (Échap)</button>
+
+  <script src="museum.js"></script>
+  <script src="showcase.js"></script>
+  <script src="escape.js"></script>
+  <script src="world.js"></script><!-- script classique : un module serait bloqué en file:// -->
+</body>
+</html>

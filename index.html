@@ -1,0 +1,105 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Réveil 2046 · Bande-annonce · Nuit de l'Info 2026</title>
+  <meta name="description" content="Sami s'endort pendant la Nuit de l'Info 2026 et se réveille en 2046 : robots, avions électriques, IA partout… jusqu'à ce que le rêve se brise.">
+  <link rel="icon" href="logo.png">
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+  <a class="skip" href="#player">Aller à la bande-annonce</a>
+  <header class="top">
+    <a class="logo" href="#"><img src="logo.png" alt="" width="46" height="46"><b>IF<span>?</span>then</b><small>Musée des Near-Misses</small></a>
+    <nav aria-label="Sections">
+      <a href="#bande-annonce">Bande-annonce</a>
+      <a href="#synopsis">Synopsis</a>
+      <a href="#chapitres">Chapitres</a>
+      <a href="#musee">Musée</a>
+      <a href="#transcription">Transcription</a>
+    </nav>
+  </header>
+
+  <main>
+    <section class="hero" id="bande-annonce" aria-labelledby="h-title">
+      <div class="hero-head">
+        <div>
+          <p class="kicker">IF?then · Musée des Near-Misses présente · Nuit de l'Info 2026</p>
+          <h1 id="h-title">Il s'est endormi en 2026.<br><em>Il s'est réveillé en 2046.</em></h1>
+        </div>
+        <img class="hero-logo" src="logo.png" alt="Logo IF?then, Musée des Near-Misses : une statue antique regarde des chemins possibles, et un personnage se tient devant un portail marqué 2046." width="220" height="220">
+      </div>
+
+      <div class="player" id="player" tabindex="0" aria-label="Lecteur de la bande-annonce. Espace : lecture ou pause. Flèches : avancer ou reculer de 5 secondes.">
+        <canvas id="screen" width="1280" height="720" role="img" aria-label="Bande-annonce animée « Réveil 2046 ». La transcription complète est disponible plus bas sur la page."></canvas>
+        <button type="button" class="bigplay" id="bigplay" aria-label="Lire la bande-annonce"><span aria-hidden="true">▶</span></button>
+        <div class="controls">
+          <button type="button" id="play" aria-label="Lecture">▶</button>
+          <input type="range" id="seek" min="0" max="82" step="0.1" value="0" aria-label="Position dans la bande-annonce">
+          <span id="time" class="time">0:00 / 1:22</span>
+          <button type="button" id="cc" aria-pressed="true" aria-label="Sous-titres">CC</button>
+          <button type="button" id="mute" aria-label="Couper le son">🔊</button>
+          <button type="button" id="fs" aria-label="Plein écran">⛶</button>
+        </div>
+      </div>
+      <p class="note">Avec le son, c'est mieux : les personnages parlent (voix de synthèse du navigateur, absentes de l'export vidéo). Contient des effets de glitch et de flash doux.</p>
+      <p class="export"><button type="button" id="export" class="btn">Exporter en vidéo (.webm)</button>
+        <span id="export-status" aria-live="polite">La bande-annonce est rejouée du début et enregistrée en temps réel (1 min 22).</span></p>
+    </section>
+
+    <section id="synopsis" class="band" aria-labelledby="h-syn">
+      <h2 id="h-syn">Synopsis</h2>
+      <div class="cols">
+        <p><strong>3 décembre 2026, 23 h 59.</strong> Sami participe à la Nuit de l'Info. Après des heures de code, il pose la tête sur son bureau, « juste cinq minutes ».</p>
+        <p><strong>Il ouvre les yeux en 2046.</strong> Des voitures volent devant la fenêtre, des robots marchent dans les rues, des avions électriques traversent le ciel, et ARIA, une IA, lui parle comme à un vieil ami.</p>
+        <p><strong>Puis le futur se fissure.</strong> Tout se dérègle, une alarme retentit… et Sami se réveille, à 08:01, devant son projet à rendre. Ce n'était qu'un rêve. Vraiment ?</p>
+      </div>
+    </section>
+
+    <section id="chapitres" class="band" aria-labelledby="h-chap">
+      <h2 id="h-chap">Chapitres</h2>
+      <ol class="chapters">
+        <li><button type="button" data-seek="0"><span>0:00</span> Prologue : la nuit du code</button></li>
+        <li><button type="button" data-seek="13"><span>0:13</span> Le réveil</button></li>
+        <li><button type="button" data-seek="22"><span>0:22</span> Bienvenue en 2046</button></li>
+        <li><button type="button" data-seek="34"><span>0:34</span> Robots, avions et IA</button></li>
+        <li><button type="button" data-seek="54"><span>0:54</span> La faille</button></li>
+        <li><button type="button" data-seek="60"><span>1:00</span> Retour à la réalité</button></li>
+      </ol>
+      <p class="hint">Regardez bien : dans ce rêve, tout n'est pas tout à fait à sa place.</p>
+    </section>
+
+    <section id="musee" class="band" aria-labelledby="h-musee">
+      <h2 id="h-musee">Le Musée des Réussites 2006–2046</h2>
+      <div class="museum-card">
+        <div class="museum-text">
+          <p class="kicker">Visite nocturne · Cyber Escape Challenge</p>
+          <p>Nous revenons de 2046 et nos souvenirs s'effacent déjà. Ce musée rassemble <strong>ce que l'Humanité a réussi entre 2006 et 2046</strong>, salle après salle, avec <strong>MNÉMO</strong> comme guide.</p>
+          <p>Mais le virus <code>Oubli.exe</code> a chiffré l'aile 2036–2046. Promenez-vous dans le <strong>musée en 3D</strong> comme gardien de nuit, trouvez le registre et l'ordinateur, et résolvez le Cyber Escape pour restaurer la mémoire.</p>
+          <a class="btn museum-btn" href="musee/index.html" target="_blank" rel="noopener">🏛 Visiter le musée <span aria-hidden="true">↗</span><span class="sr">(s'ouvre dans un nouvel onglet)</span></a>
+          <p class="museum-keys">Z Q S D / W A S D se déplacer · E interagir · une version accessible en 2D est disponible.</p>
+        </div>
+        <a class="museum-preview" href="musee/index.html" target="_blank" rel="noopener" aria-hidden="true" tabindex="-1">
+          <span class="mp-pediment">MMVI · MMXLVI</span>
+          <span class="mp-cols"><i></i><i></i><i></i><i></i></span>
+          <span class="mp-vitrine"><span class="mp-core"></span></span>
+          <span class="mp-alert">⚠ Oubli.exe</span>
+        </a>
+      </div>
+    </section>
+
+    <section id="transcription" class="band" aria-labelledby="h-ts">
+      <h2 id="h-ts">Transcription</h2>
+      <ol id="transcript" class="transcript"></ol>
+    </section>
+  </main>
+
+  <footer class="foot">
+    <img src="logo.png" alt="" width="96" height="96" loading="lazy">
+    <p><strong>IF?then · Musée des Near-Misses</strong></p>
+    <p>Réveil 2046 · Nuit de l'Info 2026 · Animation et musique générées en direct dans le navigateur (canvas et Web Audio). Aucune ressource externe.</p>
+  </footer>
+  <script src="trailer.js" defer></script>
+</body>
+</html>
